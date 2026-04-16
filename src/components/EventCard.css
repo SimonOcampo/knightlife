@@ -1,0 +1,205 @@
+.event-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.event-card:hover {
+  border-color: rgba(255, 201, 4, 0.35);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.06);
+}
+
+.event-card__header {
+  position: absolute;
+  top: var(--space-lg);
+  right: var(--space-lg);
+  display: flex;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+
+.event-card__datetime {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-align: right;
+  line-height: 1.6;
+}
+
+.event-card__date {
+  color: var(--ucf-gold-dim);
+  display: block;
+}
+
+.event-card__time {
+  display: block;
+}
+
+.event-card__club {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  padding: 2px var(--space-sm);
+  width: fit-content;
+  max-width: calc(100% - 8.5rem);
+}
+
+.event-card__club-at {
+  color: var(--ucf-gold-dim);
+  font-weight: 700;
+}
+
+.event-card__title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ucf-black);
+  line-height: 1.3;
+}
+
+.event-card__description {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+  flex-grow: 1;
+}
+
+.event-card__location {
+  font-size: 0.875rem;
+  color: var(--text-soft);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.event-card__location-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ucf-gold-dim);
+}
+
+.event-card__attendance {
+  width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.7rem;
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.event-card__attendance--self {
+  color: #166534;
+  background: rgba(22, 163, 74, 0.12);
+}
+
+.event-card__attendance--squad {
+  color: var(--ucf-gold-dim);
+  background: rgba(255, 201, 4, 0.12);
+}
+
+.event-card__footer {
+  display: block;
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--border);
+}
+
+.event-card__actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--space-sm);
+  width: 100%;
+}
+
+.event-card__action {
+  min-height: 48px;
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--space-md);
+  border-radius: calc(var(--radius-md) + 2px);
+  border: 1px solid transparent;
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    transform var(--transition-fast),
+    border-color var(--transition-fast),
+    background var(--transition-fast),
+    color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.event-card__action:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+}
+
+.event-card__action:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.event-card__action:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.event-card__action--primary {
+  color: var(--ucf-black);
+  background: linear-gradient(135deg, #ffd54d 0%, var(--ucf-gold) 100%);
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+.event-card__action--primary:hover {
+  color: var(--ucf-black);
+  background: linear-gradient(135deg, #ffdd73 0%, #f0c400 100%);
+}
+
+.event-card__action--secondary {
+  color: #fff;
+  background: var(--ucf-black);
+  border-color: var(--ucf-black);
+}
+
+.event-card__action--secondary:hover {
+  color: #fff;
+  background: #1f1f1f;
+}
+
+.event-card__action--ghost {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.7);
+  border-color: var(--border);
+}
+
+.event-card__action--ghost:hover {
+  color: var(--ucf-black);
+  background: rgba(255, 201, 4, 0.12);
+  border-color: rgba(255, 201, 4, 0.45);
+}
+
+@media (max-width: 640px) {
+  .event-card__actions {
+    grid-template-columns: 1fr;
+  }
+}

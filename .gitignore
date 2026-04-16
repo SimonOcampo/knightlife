@@ -1,0 +1,32 @@
+# Environment files
+.env
+.env.local
+backend/.env
+backend/.env.local
+
+# Sessions (Instagram login)
+backend/.sessions/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+
+# Node
+node_modules/
+dist/
+
+# macOS
+.DS_Store
+
+# Docker
+*.tar
+docker-compose.override.yml
+
+# Scraper & log files
+*.log
+out.txt
+out2.txt
+backend/error_log.txt
+backend/out*.txt
